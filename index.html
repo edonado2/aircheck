@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirCheck — should I go outside today?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="#"><span class="dot"></span> AirCheck</a>
+    <nav><a class="gh" href="https://github.com/edonado2/aircheck">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LIVE AIR QUALITY · NO ACCOUNT NEEDED</p>
+      <h1>Should I go outside today?</h1>
+      <p class="lede">An AQI number means different things for different people. Type a city, tell us who you're checking for, and get a straight answer in plain language.</p>
+    </section>
+
+    <section class="panel">
+      <form id="search" class="filters">
+        <input id="city" type="search" placeholder="City, e.g. Madrid" autocomplete="off" required>
+        <select id="group">
+          <option value="general">General population</option>
+          <option value="asthma">Asthma / heart-lung condition</option>
+          <option value="household">Child or older adult at home</option>
+          <option value="active">Outdoor exercise planned</option>
+        </select>
+        <button type="submit">Check</button>
+      </form>
+      <div id="suggestions" class="suggestions" hidden></div>
+      <p id="status" class="sub">Try a city above, or one of: Madrid, Nairobi, Mexico City, New York.</p>
+    </section>
+
+    <section id="result" class="panel" hidden>
+      <div class="reading">
+        <div class="score">
+          <span id="aqi" class="number">—</span>
+          <span class="unit">US AQI</span>
+        </div>
+        <div class="verdict">
+          <span id="badge" class="badge">—</span>
+          <h2 id="place">—</h2>
+          <p id="observed" class="sub"></p>
+        </div>
+      </div>
+      <div id="advice" class="advice"></div>
+      <h3 class="section-title">Right now</h3>
+      <div id="pollutants" class="pollutants"></div>
+      <h3 class="section-title">Next 12 hours</h3>
+      <div id="hours" class="hours"></div>
+    </section>
+  </main>
+  <footer>
+    Data: <a href="https://open-meteo.com/">Open-Meteo</a> / CAMS. US AQI categories from the EPA.
+    This is not medical advice — follow your local health authority and your own action plan.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
