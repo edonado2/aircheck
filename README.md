@@ -32,7 +32,7 @@ pytest -q && ruff check .
 
 ## Live demo
 
-`site/` is a static browser client that calls Open-Meteo directly (CORS enabled), so it can be hosted on GitHub Pages from the `gh-pages` branch with zero backend. Your last city and profile are remembered in local storage.
+`site/` is a static browser client that calls Open-Meteo directly (CORS enabled), so it can be hosted on GitHub Pages from the `gh-pages` branch with zero backend. Your last city and profile are remembered in local storage. Links are shareable: `?city=Madrid&group=asthma` opens straight to that report.
 
 ## Not built yet (honest scope)
 
