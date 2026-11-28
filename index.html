@@ -1,61 +1,218 @@
 <!doctype html>
-<html lang="en">
+<!-- type: software · deal: collage hero, nav-mega, close-type, footer-dark, dark-band, arrow buttons, wordmark
+     moment: counter-rolls in the proof figures section; the AQI scale and live reading are the visuals. -->
+<html lang="en" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AirCheck — should I go outside today?</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AirCheck: what today's air means for you</title>
+<meta name="description" content="Live air-quality advice for asthma, children, older adults and outdoor exercise. Enter a city, get a plain-language answer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AirCheck: what today's air means for you">
+<meta property="og:description" content="Live air quality and advice tailored to who you are checking for. No account needed.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f9fa">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </head>
 <body>
-  <header class="site">
-    <a class="brand" href="#"><span class="dot"></span> AirCheck</a>
-    <nav><a class="gh" href="https://github.com/edonado2/aircheck">GitHub</a></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <p class="eyebrow">LIVE AIR QUALITY · NO ACCOUNT NEEDED</p>
-      <h1>Should I go outside today?</h1>
-      <p class="lede">An AQI number means different things for different people. Type a city, tell us who you're checking for, and get a straight answer in plain language.</p>
-    </section>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">AirCheck</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#check">Check <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid">
+          <div class="menu-col span-3"><p class="t-label">Who</p><a href="#check">General population<span>One number, one plain answer</span></a><a href="#check">Asthma or heart-lung condition<span>When to ease off</span></a></div>
+          <div class="menu-col span-3"><p class="t-label">At home</p><a href="#check">Child or older adult<span>What to watch for</span></a><a href="#check">Outdoor exercise<span>Train or move indoors</span></a></div>
+          <a class="menu-card span-3 start-10" href="#result"><div class="panel"><div class="ac-sample" aria-hidden="true"><span class="badge moderate">Moderate</span><b>85</b><span>Madrid, Spain · US AQI</span></div></div><span class="t-card">Live example</span><span class="t-small muted">A live reading from Open-Meteo.</span></a>
+        </div></div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#result">Your reading</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">How it works</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://github.com/edonado2/aircheck">GitHub</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#check">Check a city<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-    <section class="panel">
-      <form id="search" class="filters">
-        <input id="city" type="search" placeholder="City, e.g. Madrid" autocomplete="off" required>
-        <select id="group">
-          <option value="general">General population</option>
-          <option value="asthma">Asthma / heart-lung condition</option>
-          <option value="household">Child or older adult at home</option>
-          <option value="active">Outdoor exercise planned</option>
-        </select>
-        <button type="submit">Check</button>
-      </form>
-      <div id="suggestions" class="suggestions" hidden></div>
-      <p id="status" class="sub">Try a city above, or one of: Madrid, Nairobi, Mexico City, New York.</p>
-    </section>
-
-    <section id="result" class="panel" hidden>
-      <div class="reading">
-        <div class="score">
-          <span id="aqi" class="number">—</span>
-          <span class="unit">US AQI</span>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero-notice">Live data · no account needed</p>
+        <h1 id="hero-h">What today's air means for you</h1>
+        <p class="t-lead">An AQI number means different things to different people. Type a city, tell us who you're checking for, and get a straight answer in plain language.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#check">Check a city<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#about">How it works</a>
         </div>
-        <div class="verdict">
-          <span id="badge" class="badge">—</span>
-          <h2 id="place">—</h2>
-          <p id="observed" class="sub"></p>
+        <dl class="hero-facts">
+          <div><dt>Data source</dt><dd>Open-Meteo / CAMS</dd></div>
+          <div><dt>AQI scale</dt><dd>US EPA categories</dd></div>
+          <div><dt>Profiles</dt><dd>4</dd></div>
+        </dl>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="An air-quality reading for Madrid: US AQI 85, Moderate, with tailored advice below">
+        <div class="ly-piece ly-piece--main ac-window" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>AirCheck · live reading</span></div>
+          <div class="ac-window__body">
+            <p class="t-label">Madrid, Spain</p>
+            <div class="ac-score"><b>85</b><span>US AQI</span><span class="badge moderate">Moderate</span></div>
+            <p class="ac-advice">Air quality is acceptable for most people. If you have asthma, limit long or intense outdoor exertion and keep your inhaler with you.</p>
+            <div class="ac-bars"><i style="height:28%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:40%"></i><i style="height:55%"></i><i style="height:68%"></i><i style="height:46%"></i></div>
+            <p class="ac-foot">Example reading. Your own city updates live below.</p>
+          </div>
         </div>
       </div>
+    </div></div>
+  </section>
+
+  <section class="section dark-band" id="check" style="--h: 1" aria-labelledby="check-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="check-h">Check a city. <span class="muted">Advice for asthma, children, older adults and exercise.</span></h2></div>
+      <div class="grid ac-check-grid">
+        <div class="span-6">
+          <form id="search" class="filters grid">
+            <div class="field"><label for="city">City</label><input id="city" type="search" placeholder="City, e.g. Madrid" autocomplete="off" required></div>
+            <div class="field"><label for="group">Profile</label><select id="group">
+              <option value="general">General population</option>
+              <option value="asthma">Asthma / heart-lung condition</option>
+              <option value="household">Child or older adult at home</option>
+              <option value="active">Outdoor exercise planned</option>
+            </select></div>
+            <button type="submit" class="btn btn--primary">Check<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+          </form>
+          <div id="suggestions" class="suggestions" hidden></div>
+          <div class="ac-examples" aria-label="Example cities">
+            <span class="t-label">Try a city</span>
+            <button type="button" data-city="Madrid">Madrid</button>
+            <button type="button" data-city="Nairobi">Nairobi</button>
+            <button type="button" data-city="Mexico City">Mexico City</button>
+            <button type="button" data-city="New York">New York</button>
+          </div>
+          <p id="status" class="count" role="status">Live data from Open-Meteo. No account needed.</p>
+        </div>
+        <div class="span-6">
+          <dl class="ac-profiles">
+            <div><dt>General</dt><dd>Use the category as published, no changes.</dd></div>
+            <div><dt>Asthma</dt><dd>Limit long or intense outdoor exertion earlier.</dd></div>
+            <div><dt>Household</dt><dd>Watch children and older adults in the same city.</dd></div>
+            <div><dt>Exercise</dt><dd>Move a hard session indoors when AQI climbs.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <svg class="ac-guide" viewBox="0 0 1200 190" role="img" aria-label="US AQI categories from good at 0 to 50, moderate at 51 to 100, sensitive groups at 101 to 150, unhealthy at 151 to 200, very unhealthy at 201 to 300 and hazardous above 300. A marker shows 85, moderate, from the Madrid example.">
+        <rect x="0" y="62" width="200" height="58" fill="#4caf72"/>
+        <rect x="200" y="62" width="200" height="58" fill="#e3bf3f"/>
+        <rect x="400" y="62" width="200" height="58" fill="#ef9045"/>
+        <rect x="600" y="62" width="200" height="58" fill="#e05b4d"/>
+        <rect x="800" y="62" width="200" height="58" fill="#a45ab5"/>
+        <rect x="1000" y="62" width="200" height="58" fill="#9c3352"/>
+        <g fill="#1f3038" font-family="Mona Sans, system-ui, sans-serif" font-size="19" font-weight="500" text-anchor="middle">
+          <text x="100" y="96">Good</text><text x="300" y="96">Moderate</text><text x="500" y="96">Sensitive</text>
+          <text x="700" y="96">Unhealthy</text><text x="900" y="96">Very unhealthy</text><text x="1100" y="96">Hazardous</text>
+        </g>
+        <g fill="#9ea7ab" font-family="Geist Mono, monospace" font-size="15" text-anchor="middle">
+          <text x="0" y="146">0</text><text x="200" y="146">50</text><text x="400" y="146">100</text><text x="600" y="146">150</text>
+          <text x="800" y="146">200</text><text x="1000" y="146">300</text><text x="1190" y="146">500</text>
+        </g>
+        <path d="M340 58l-10-16h20z" fill="#f7f9fa"/>
+        <text x="340" y="32" fill="#f7f9fa" font-family="Geist Mono, monospace" font-size="16" text-anchor="middle">85 · Madrid</text>
+      </svg>
+      <div class="ac-scale--phone" role="img" aria-label="US AQI bands: good 0 to 50, moderate 51 to 100, sensitive 101 to 150, unhealthy 151 to 200, very unhealthy 201 to 300, hazardous above 300">
+        <div><span>Good · 0–50</span><i class="good"></i></div>
+        <div><span>Moderate · 51–100</span><i class="moderate"></i></div>
+        <div><span>Sensitive · 101–150</span><i class="sensitive"></i></div>
+        <div><span>Unhealthy · 151–200</span><i class="unhealthy"></i></div>
+        <div><span>Very unhealthy · 201–300</span><i class="very-unhealthy"></i></div>
+        <div><span>Hazardous · 301+</span><i class="hazardous"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="section" style="--h: 1" aria-labelledby="place" hidden>
+    <div class="wrap">
+      <div class="reading">
+        <div class="score"><span id="aqi" class="number">—</span><span class="unit">US AQI</span></div>
+        <div class="verdict"><span id="badge" class="badge">—</span><h2 id="place">—</h2><p id="observed" class="sub"></p></div>
+      </div>
       <div id="advice" class="advice"></div>
-      <h3 class="section-title">Right now</h3>
-      <div id="pollutants" class="pollutants"></div>
-      <h3 class="section-title">Next 12 hours</h3>
-      <div id="hours" class="hours"></div>
-    </section>
-  </main>
-  <footer>
-    Data: <a href="https://open-meteo.com/">Open-Meteo</a> / CAMS. US AQI categories from the EPA.
-    This is not medical advice — follow your local health authority and your own action plan.
-  </footer>
-  <script src="app.js"></script>
+      <div class="ac-grid">
+        <div><h3 class="section-title">Right now</h3><div id="pollutants" class="pollutants"></div></div>
+        <div><h3 class="section-title">Next 12 hours</h3><div id="hours" class="hours"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="--h: 1" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="about-h">A number becomes advice. <span class="muted">Here is what we add.</span></h2></div>
+      <div class="grid ac-proof" data-moment="counter-rolls">
+        <div class="span-4"><p class="t-stat">4</p><p class="t-small muted">profiles with different guidance</p></div>
+        <div class="span-4"><p class="t-stat">6</p><p class="t-small muted">US EPA AQI categories</p></div>
+        <div class="span-4"><p class="t-stat">12</p><p class="t-small muted">hours of forecast shown</p></div>
+      </div>
+      <svg class="ac-flow" viewBox="0 0 1200 150" role="img" aria-label="How AirCheck works: live pollution data becomes an AQI number, your profile sets the threshold, and the result is plain-language advice.">
+        <g fill="none" stroke="#0d7480" stroke-width="2">
+          <rect x="1" y="35" width="300" height="80" rx="12" fill="#ecf0f2"/>
+          <rect x="450" y="35" width="300" height="80" rx="12" fill="#ecf0f2"/>
+          <rect x="899" y="35" width="300" height="80" rx="12" fill="#ecf0f2"/>
+          <path d="M301 75h149m0 0-14-9m14 9-14 9M750 75h149m0 0-14-9m14 9-14 9"/>
+        </g>
+        <g fill="#1f3038" font-family="Mona Sans, system-ui, sans-serif" font-size="21" font-weight="500" text-anchor="middle">
+          <text x="151" y="68">Live pollution</text><text x="600" y="68">AQI + profile</text><text x="1049" y="68">Plain answer</text>
+        </g>
+        <g fill="#5d6b72" font-family="Geist Mono, monospace" font-size="14" text-anchor="middle">
+          <text x="151" y="96">Open-Meteo CAMS</text><text x="600" y="96">US EPA bands</text><text x="1049" y="96">What to do today</text>
+        </g>
+      </svg>
+      <div class="grid">
+        <article class="card span-4"><svg class="ac-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Live data</h3><p>Current pollution comes from Open-Meteo's CAMS feed for the city you type. No account or API key needed. Readings are refreshed from the source each time you search.</p></article>
+        <article class="card span-4"><svg class="ac-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6"/></svg><h3>Matched to you</h3><p>Four profiles — general, asthma, household and outdoor exercise — turn the same AQI into different guidance, so the advice fits the person asking.</p></article>
+        <article class="card span-4"><svg class="ac-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 20h18L12 3z"/><path d="M12 9v5M12 17h.01"/></svg><h3>Honest limits</h3><p>US EPA categories, not medical advice. Follow your local authority and your own action plan when they differ from this guide.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Should I go outside today?</h2><p class="t-lead">Type a city and get a straight answer in seconds.</p></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#check">Check a city<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4"><a class="nav__logo" href="#top">AirCheck</a><p class="footer__lede">Live air quality with advice for asthma, children, older adults and outdoor exercise.</p></div>
+        <div class="span-3 footer__col"><h3>Explore</h3><ul><li><a href="#check">Check a city</a></li><li><a href="#result">Your reading</a></li><li><a href="#about">How it works</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Sources</h3><ul><li><a href="https://open-meteo.com/">Open-Meteo</a></li><li><a href="https://www.airnow.gov/aqi/aqi-basics/">EPA AQI basics</a></li><li><a href="https://github.com/edonado2/aircheck">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 AirCheck</span><span>Not medical advice.</span></div>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>
