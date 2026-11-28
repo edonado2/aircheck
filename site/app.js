@@ -17,7 +17,7 @@ function category(aqi) {
 }
 
 function advise(aqi, group) {
-  const [, level] = category(aqi);
+  const [level] = category(aqi);
   if (level === "Good") return ["Air quality is good. It's a fine day to be outside."];
   if (level === "Moderate") {
     const lines = ["Air quality is acceptable for most people."];
@@ -140,6 +140,19 @@ $("search").addEventListener("submit", async (event) => {
     if (!places.length) { $("status").textContent = "No city found. Try a different spelling."; return; }
     check(places[0]);
   } catch (error) { $("status").textContent = error.message; }
+});
+
+document.querySelectorAll(".ac-examples button").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const name = button.dataset.city;
+    $("city").value = name;
+    $("status").textContent = `Finding ${name}…`;
+    try {
+      const places = await geocode(name);
+      if (places.length) check(places[0]);
+      else $("status").textContent = "No city found. Try a different spelling.";
+    } catch (error) { $("status").textContent = error.message; }
+  });
 });
 
 $("group").addEventListener("change", () => {
